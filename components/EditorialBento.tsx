@@ -14,7 +14,7 @@ export function EditorialBento() {
             Engineered like desktop studio gear, right inside a browser tab.
           </h2>
           <p className="text-base text-ink-secondary leading-relaxed">
-            Most web downloaders bury simple files behind popups and re-encoded 360p streams. Kinetik pipes directly into native yt-dlp and FFmpeg processes on your machine.
+            Most web downloaders bury simple files behind popups and re-encoded 360p streams. CopyStream pipes directly into native yt-dlp and FFmpeg extraction pipelines.
           </p>
         </div>
 
@@ -44,7 +44,7 @@ export function EditorialBento() {
                   True 4K & 60fps DASH Stream Remuxing
                 </h3>
                 <p className="mt-2 text-sm sm:text-base text-ink-secondary leading-relaxed">
-                  High-resolution YouTube and Vimeo streams split video and audio onto separate tracks. Kinetik fetches both in parallel and remuxes them into one universal MP4 without recompression loss.
+                  High-resolution YouTube and Vimeo streams split video and audio onto separate tracks. CopyStream fetches both in parallel and remuxes them into one universal MP4 without recompression loss.
                 </p>
               </div>
             </div>

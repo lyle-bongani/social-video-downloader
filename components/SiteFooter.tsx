@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_BASE || "").replace(/\/$/, "");
+
 export function SiteFooter() {
   const [engineReady, setEngineReady] = useState<{ ytdlp: boolean; ffmpeg: boolean } | null>(null);
 
   useEffect(() => {
     let active = true;
-    fetch("/api/health")
+    fetch(`${API_BASE}/api/health`)
       .then((r) => r.json())
       .then((data) => {
         if (active) {
@@ -25,15 +27,26 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-obsidian py-12">
       <div className="mx-auto flex max-w-[1360px] flex-col gap-6 px-4 sm:px-6 lg:px-10 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2.5">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-on-accent font-mono text-xs font-bold">
-              K
+              C
             </span>
-            <span className="text-sm font-semibold tracking-tight text-ink">Kinetik Stream Studio</span>
+            <span className="text-sm font-semibold tracking-tight text-ink">CopyStream</span>
           </div>
           <p className="text-xs text-ink-muted max-w-[56ch]">
             For personal archiving of public, non-DRM social and creator streams. Temporary buffers are automatically purged after transfer.
+          </p>
+          <p className="text-xs text-ink-secondary">
+            Made by{" "}
+            <a
+              href="https://www.spemedia.co.zw"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-accent underline-offset-4 hover:underline"
+            >
+              spemedia.co.zw
+            </a>
           </p>
         </div>
 
@@ -50,9 +63,9 @@ export function SiteFooter() {
               }`}
             />
             {engineReady === null
-              ? "Checking local media engine"
+              ? "Checking media engine"
               : engineReady.ytdlp && engineReady.ffmpeg
-              ? "yt-dlp + FFmpeg active"
+              ? "Stream engine active"
               : "Extractor check required"}
           </span>
         </div>

@@ -1,6 +1,9 @@
 node_modules/
 .next/
+out/
 .downloads-tmp/
+.api-static-hold/
+hostinger-deploy.zip
 *.tsbuildinfo
 next-env.d.ts
 .env*.local

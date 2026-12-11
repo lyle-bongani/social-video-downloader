@@ -21,6 +21,7 @@ import { MagneticButton } from "./MagneticButton";
 import { PrismCanvas } from "./PrismCanvas";
 
 const SAMPLE_PUBLIC_URL = "https://www.youtube.com/watch?v=aqz-KE-bpKQ";
+const API_BASE = (process.env.NEXT_PUBLIC_API_BASE || "").replace(/\/$/, "");
 
 interface BatchItem {
   id: string;
@@ -87,7 +88,10 @@ export function DownloaderWorkspace() {
   const detected = urlInput.trim() ? detectPlatform(urlInput) : null;
 
   useEffect(() => {
-    fetch("/api/health")
+    if (API_BASE) {
+      setIsServerlessEnv(true);
+    }
+    fetch(`${API_BASE}/api/health`)
       .then((r) => r.json())
       .then((d) => {
         if (d?.serverless) setIsServerlessEnv(true);
@@ -100,7 +104,7 @@ export function DownloaderWorkspace() {
     downloadedJobIdsRef.current.add(job.id);
 
     const anchor = document.createElement("a");
-    anchor.href = `/api/file/${encodeURIComponent(job.id)}`;
+    anchor.href = `${API_BASE}/api/file/${encodeURIComponent(job.id)}`;
     anchor.download = job.downloadFileName || "download.mp4";
     document.body.appendChild(anchor);
     anchor.click();
@@ -129,7 +133,7 @@ export function DownloaderWorkspace() {
     }
 
     try {
-      const res = await fetch("/api/probe", {
+      const res = await fetch(`${API_BASE}/api/probe`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: candidate }),
@@ -244,7 +248,7 @@ export function DownloaderWorkspace() {
       });
 
       try {
-        const res = await fetch("/api/stream", {
+        const res = await fetch(`${API_BASE}/api/stream`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -340,7 +344,7 @@ export function DownloaderWorkspace() {
     }
 
     try {
-      const res = await fetch("/api/download", {
+      const res = await fetch(`${API_BASE}/api/download`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -361,7 +365,7 @@ export function DownloaderWorkspace() {
       const initialJob: DownloadJob = data.job;
       setActiveJob(initialJob);
 
-      const es = new EventSource(`/api/progress/${encodeURIComponent(initialJob.id)}`);
+      const es = new EventSource(`${API_BASE}/api/progress/${encodeURIComponent(initialJob.id)}`);
       eventSourceRef.current = es;
 
       es.onmessage = (ev) => {
@@ -428,7 +432,7 @@ export function DownloaderWorkspace() {
           setBatchItems((prev) =>
             prev.map((x) => (x.id === item.id ? { ...x, stage: "downloading", percent: 35 } : x))
           );
-          const res = await fetch("/api/stream", {
+          const res = await fetch(`${API_BASE}/api/stream`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -471,7 +475,7 @@ export function DownloaderWorkspace() {
       }
 
       await new Promise<void>((resolve) => {
-        fetch("/api/download", {
+        fetch(`${API_BASE}/api/download`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -496,7 +500,7 @@ export function DownloaderWorkspace() {
             }
 
             const job: DownloadJob = data.job;
-            const es = new EventSource(`/api/progress/${encodeURIComponent(job.id)}`);
+            const es = new EventSource(`${API_BASE}/api/progress/${encodeURIComponent(job.id)}`);
             es.onmessage = (ev) => {
               try {
                 const updated: DownloadJob = JSON.parse(ev.data);
@@ -1078,7 +1082,7 @@ export function DownloaderWorkspace() {
                               Saved ({formatBytes(activeJob.fileSizeBytes)})
                             </span>
                             <a
-                              href={lastBlobUrl || `/api/file/${encodeURIComponent(activeJob.id)}`}
+                              href={lastBlobUrl || `${API_BASE}/api/file/${encodeURIComponent(activeJob.id)}`}
                               download={activeJob.downloadFileName || undefined}
                               className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
                             >

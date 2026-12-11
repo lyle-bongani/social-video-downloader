@@ -1,0 +1,16 @@
+{
+  "name": "CopyStream Video Downloader",
+  "short_name": "CopyStream",
+  "description": "Download public videos, Shorts, Reels, and studio audio from YouTube, TikTok, Instagram, X, Facebook, Reddit, and Vimeo in up to 4K MP4.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d120f",
+  "theme_color": "#0d120f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

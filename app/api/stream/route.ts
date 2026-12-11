@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { Readable } from "node:stream";
 import { NextResponse } from "next/server";
 import { cleanupJobFiles, executeServerlessDownload } from "@/lib/ytdlp";
+import { corsPreflight, getCorsHeaders } from "@/lib/cors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,7 +17,12 @@ const MIME_BY_EXT: Record<string, string> = {
   wav: "audio/wav",
 };
 
+export async function OPTIONS(req: Request) {
+  return corsPreflight(req);
+}
+
 export async function POST(req: Request) {
+  const cors = getCorsHeaders(req);
   try {
     const body = await req.json();
     const result = await executeServerlessDownload({
@@ -42,6 +48,7 @@ export async function POST(req: Request) {
 
     return new Response(webStream, {
       headers: {
+        ...cors,
         "Content-Type": contentType,
         "Content-Length": String(result.sizeBytes),
         "X-File-Name": encodeURIComponent(result.fileName),
@@ -51,6 +58,6 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Could not stream media file.";
-    return NextResponse.json({ ok: false, error: message }, { status: 400 });
+    return NextResponse.json({ ok: false, error: message }, { status: 400, headers: cors });
   }
 }

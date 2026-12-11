@@ -18,9 +18,9 @@ export function SiteHeader() {
           className="flex items-center gap-2.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-on-accent font-mono text-sm font-bold">
-            K
+            C
           </span>
-          <span className="text-base font-semibold tracking-tight">Kinetik</span>
+          <span className="text-base font-semibold tracking-tight">CopyStream</span>
         </a>
 
         <nav aria-label="Primary" className="hidden md:flex items-center gap-7 text-sm text-ink-secondary">
